@@ -1,0 +1,148 @@
+/* Auth.css — TrustSentinel Login */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+.auth-wrap {
+  min-height:100vh; display:flex;
+  background:#050810; font-family:'Outfit',sans-serif;
+  position:relative; overflow:hidden;
+}
+
+/* ── Background ───────────────────────────────────────────── */
+.auth-bg { position:fixed;inset:0;pointer-events:none;z-index:0; }
+.auth-orb {
+  position:absolute; border-radius:50%; filter:blur(90px); opacity:.13;
+}
+.auth-orb.o1 { width:500px;height:500px;background:#6ee7f7;top:-150px;left:-100px;animation:orbF 9s ease-in-out infinite; }
+.auth-orb.o2 { width:400px;height:400px;background:#a78bfa;bottom:-100px;right:0;animation:orbF 11s ease-in-out infinite reverse; }
+@keyframes orbF { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,30px)} }
+.auth-grid-bg {
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(110,231,247,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(110,231,247,.025) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+
+/* ── Left Panel ───────────────────────────────────────────── */
+.auth-left {
+  flex:1; position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;
+  padding:48px; border-right:1px solid rgba(110,231,247,.08);
+  background:rgba(10,15,30,.4);
+}
+.auth-left-content { max-width:420px; }
+.auth-brand { display:flex;align-items:center;gap:10px;margin-bottom:40px; }
+.auth-brand-icon { font-size:28px;color:#6ee7f7;text-shadow:0 0 20px rgba(110,231,247,.5); }
+.auth-brand-name { font-size:20px;font-weight:800;letter-spacing:-.3px; }
+
+.auth-left-title {
+  font-size:clamp(42px,5vw,68px);font-weight:900;
+  line-height:1;letter-spacing:-2px;margin-bottom:20px;
+}
+.auth-grad {
+  background:linear-gradient(135deg,#6ee7f7 0%,#4f8ef7 50%,#a78bfa 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 4s linear infinite;
+}
+@keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+
+.auth-left-sub {
+  font-size:15px;line-height:1.7;color:rgba(232,240,254,.45);margin-bottom:40px;
+}
+.auth-features { display:flex;flex-direction:column;gap:16px; }
+.auth-feature {
+  display:flex;align-items:center;gap:14px;
+  padding:14px 16px;border-radius:10px;
+  background:rgba(110,231,247,.04);border:1px solid rgba(110,231,247,.08);
+  transition:border-color .2s;
+}
+.auth-feature:hover { border-color:rgba(110,231,247,.2); }
+.auth-feature-icon { font-size:22px;flex-shrink:0; }
+.auth-feature-title { font-size:13px;font-weight:700;margin-bottom:2px; }
+.auth-feature-desc  { font-size:11px;color:rgba(232,240,254,.35); }
+
+/* ── Right Panel ──────────────────────────────────────────── */
+.auth-right {
+  width:480px;flex-shrink:0;position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;padding:48px 40px;
+}
+.auth-card {
+  width:100%;
+  animation:cardIn .5s ease both;
+}
+@keyframes cardIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+.auth-title    { font-size:28px;font-weight:900;letter-spacing:-1px;margin-bottom:6px; }
+.auth-subtitle { font-size:13px;color:rgba(232,240,254,.4);margin-bottom:28px; }
+
+/* ── Toggle ───────────────────────────────────────────────── */
+.auth-toggle {
+  display:flex;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:4px;margin-bottom:28px;
+}
+.auth-toggle button {
+  flex:1;padding:9px;border:none;border-radius:8px;
+  font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;cursor:pointer;
+  transition:all .2s;background:transparent;color:rgba(232,240,254,.35);
+}
+.auth-toggle button.active { background:rgba(110,231,247,.12);color:#6ee7f7; }
+
+/* ── Fields ───────────────────────────────────────────────── */
+.auth-fields { display:flex;flex-direction:column;gap:18px; }
+.auth-field  { display:flex;flex-direction:column;gap:6px; }
+.auth-field label {
+  font-size:11px;font-weight:700;color:rgba(232,240,254,.4);
+  text-transform:uppercase;letter-spacing:.6px;
+}
+.auth-field input {
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  color:#e8f0fe;padding:13px 16px;border-radius:10px;
+  font-size:14px;font-family:'Outfit',sans-serif;outline:none;transition:all .2s;
+}
+.auth-field input:focus {
+  border-color:rgba(110,231,247,.4);background:rgba(110,231,247,.04);
+  box-shadow:0 0 0 3px rgba(110,231,247,.07);
+}
+.auth-field input::placeholder { color:rgba(232,240,254,.18); }
+
+/* ── Role Cards ───────────────────────────────────────────── */
+.role-row { display:flex;gap:10px; }
+.role-card {
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:16px 10px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);border-radius:10px;
+  cursor:pointer;transition:all .2s;font-family:'Outfit',sans-serif;
+}
+.role-card:hover { border-color:rgba(110,231,247,.25); }
+.role-card.active { border-color:#6ee7f7;background:rgba(110,231,247,.08); }
+.role-card-icon { font-size:24px; }
+.role-card-name { font-size:13px;font-weight:700;color:#e8f0fe; }
+.role-card-desc { font-size:10px;color:rgba(232,240,254,.3); }
+
+/* ── Error ────────────────────────────────────────────────── */
+.auth-error {
+  background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.2);
+  color:#f87171;padding:12px 16px;border-radius:10px;font-size:13px;
+}
+
+/* ── Submit ───────────────────────────────────────────────── */
+.auth-submit {
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,#6ee7f7,#4f8ef7);
+  color:#050810;border:none;border-radius:10px;
+  font-family:'Outfit',sans-serif;font-size:15px;font-weight:800;
+  cursor:pointer;transition:all .2s;
+  box-shadow:0 0 30px rgba(110,231,247,.2);
+}
+.auth-submit:hover { transform:translateY(-1px);box-shadow:0 0 40px rgba(110,231,247,.4); }
+.auth-submit:disabled { opacity:.6;cursor:not-allowed;transform:none; }
+
+/* ── Switch ───────────────────────────────────────────────── */
+.auth-switch { text-align:center;margin-top:20px;font-size:13px;color:rgba(232,240,254,.3); }
+.auth-switch span { color:#6ee7f7;cursor:pointer;font-weight:700; }
+.auth-switch span:hover { text-decoration:underline; }
+
+@media(max-width:900px) {
+  .auth-wrap { flex-direction:column; }
+  .auth-left { border-right:none;border-bottom:1px solid rgba(110,231,247,.08);padding:40px 24px; }
+  .auth-right { width:100%;padding:32px 24px; }
+}
